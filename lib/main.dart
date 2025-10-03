@@ -4,20 +4,81 @@ void main() {
   runApp(const MyApp());
 }
 
-class TitleWidget extends StatelessWidget {
-  final String text;
-  const TitleWidget({super.key, required this.text});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text("Трекер привычек")),
+        body: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // 1. заголовок
+              const Text(
+                "Сегодняшние задачи",
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 20),
+
+              // 2. счетчик
+              const CounterWidget(),
+              const SizedBox(height: 20),
+
+              // 3. список привычек
+              Container(
+                padding: const EdgeInsets.all(8),
+                color: Colors.blue.shade50,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: const [
+                    Text("✓ Прочитать 10 страниц книги"),
+                    Text("✓ Сделать зарядку"),
+                    Text("x Выпить 2 литра воды"),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // 4. сообщение
+              Container(
+                padding: const EdgeInsets.all(8),
+                color: Colors.green.shade100,
+                child: const Text(
+                  "Хороший результат.",
+                  style: TextStyle(fontSize: 16),
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // 5. уведомления
+              Row(
+                children: [
+                  const Text("Уведомления:"),
+                  const SizedBox(width: 10),
+                  ElevatedButton(
+                    onPressed: () {},
+                    child: const Text("Вкл"),
+                  ),
+                  const SizedBox(width: 5),
+                  ElevatedButton(
+                    onPressed: () {},
+                    child: const Text("Выкл"),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
 
-
+// для счётчика
 class CounterWidget extends StatefulWidget {
   const CounterWidget({super.key});
 
@@ -30,58 +91,15 @@ class _CounterWidgetState extends State<CounterWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Row(
       children: [
-        Text("Счётчик: $count"),
+        Text("Выполнено: $count"),
+        const SizedBox(width: 10),
         ElevatedButton(
           onPressed: () => setState(() => count++),
-          child: const Text("Увеличить"),
+          child: const Text("Добавить"),
         ),
       ],
     );
   }
 }
-
-
-class MyApp extends StatefulWidget {
-  const MyApp({super.key});
-
-  @override
-  State<MyApp> createState() => _MyAppState();
-}
-
-class _MyAppState extends State<MyApp> {
-  int _index = 0;
-
-  final List<Widget> pages = [
-    const TitleWidget(text: "Главная"),
-    const CounterWidget(),
-    const Text("Поляков Алексей Михайлович, ИКБО-12-22"),
-    const Text("Информация"),
-    const Text("Настройки"),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(title: const Text("Практическая работа №3")),
-        body: Center(child: pages[_index]),
-        bottomNavigationBar: BottomNavigationBar(
-          selectedItemColor: Colors.red,
-          unselectedItemColor: Colors.black54,
-          currentIndex: _index,
-          onTap: (i) => setState(() => _index = i),
-          items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Главная'),
-            BottomNavigationBarItem(icon: Icon(Icons.add), label: 'Добавить'),
-            BottomNavigationBarItem(icon: Icon(Icons.account_circle), label: 'Аккаунт'),
-            BottomNavigationBarItem(icon: Icon(Icons.info), label: 'Информация'),
-            BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Настройки'),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
