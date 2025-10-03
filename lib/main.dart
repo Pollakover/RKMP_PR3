@@ -57,15 +57,15 @@ class _MyAppState extends State<MyApp> {
     const TitleWidget(text: "Главная"),
     const CounterWidget(),
     const Text("Поляков Алексей Михайлович, ИКБО-12-22"),
-    const Text("Экран 4"),
-    const Text("Экран 5"),
+    const Text("Информация"),
+    const Text("Настройки"),
   ];
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        appBar: AppBar(title: const Text("Практическая работа 3")),
+        appBar: AppBar(title: const Text("Практическая работа №3")),
         body: Center(child: pages[_index]),
         bottomNavigationBar: BottomNavigationBar(
           selectedItemColor: Colors.red,
@@ -76,11 +76,10 @@ class _MyAppState extends State<MyApp> {
             BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Главная'),
             BottomNavigationBarItem(icon: Icon(Icons.add), label: 'Добавить'),
             BottomNavigationBarItem(icon: Icon(Icons.account_circle), label: 'Аккаунт'),
-            BottomNavigationBarItem(icon: Icon(Icons.hdr_plus_sharp), label: ''),
+            BottomNavigationBarItem(icon: Icon(Icons.info), label: 'Информация'),
             BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Настройки'),
           ],
         ),
-
       ),
     );
   }
