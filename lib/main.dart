@@ -1,47 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:pr_3/widgets/counter.dart';
+import 'package:pr_3/main.dart';
+import 'package:pr_3/widgets/main_page.dart';
+import 'package:pr_3/widgets/user_info.dart';
+import 'package:pr_3/widgets/settings.dart';
+import 'package:pr_3/widgets/info.dart';
 
 void main() {
   runApp(const MyApp());
 }
-
-class TitleWidget extends StatelessWidget {
-  final String text;
-  const TitleWidget({super.key, required this.text});
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-    );
-  }
-}
-
-
-class CounterWidget extends StatefulWidget {
-  const CounterWidget({super.key});
-
-  @override
-  State<CounterWidget> createState() => _CounterWidgetState();
-}
-
-class _CounterWidgetState extends State<CounterWidget> {
-  int count = 0;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text("Счётчик: $count"),
-        ElevatedButton(
-          onPressed: () => setState(() => count++),
-          child: const Text("Увеличить"),
-        ),
-      ],
-    );
-  }
-}
-
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
@@ -56,9 +23,9 @@ class _MyAppState extends State<MyApp> {
   final List<Widget> pages = [
     const TitleWidget(text: "Главная"),
     const CounterWidget(),
-    const Text("Поляков Алексей Михайлович, ИКБО-12-22"),
-    const Text("Информация"),
-    const Text("Настройки"),
+    const UserInfoWidget(),
+    const InfoWidget(),
+    const SettingsWidget(),
   ];
 
 
